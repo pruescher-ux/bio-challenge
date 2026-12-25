@@ -65,11 +65,18 @@ function show(name){
   btns.forEach(function(b){
     var on=b.dataset.t===name;
     b.classList.toggle('on',on);
-    if(on){b.setAttribute('aria-current','page');b.parentNode.scrollLeft=b.offsetLeft-b.parentNode.offsetLeft-20;}else b.removeAttribute('aria-current');
+    if(on){b.setAttribute('aria-current','page');}else b.removeAttribute('aria-current');
     root.querySelector('#bcv-'+b.dataset.t).classList.toggle('on',on);
   });
+  menu(false);
   window.scrollTo(0,0);
 }
+// Aufklappmenü für schmale Bildschirme
+var kopf=root.querySelector('.kopf'),knopf=root.querySelector('.menue');
+function menu(offen){kopf.classList.toggle('offen',offen);knopf.setAttribute('aria-expanded',String(offen));}
+knopf.addEventListener('click',function(){menu(!kopf.classList.contains('offen'));});
+document.addEventListener('click',function(e){if(!kopf.contains(e.target))menu(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&kopf.classList.contains('offen')){menu(false);knopf.focus();}});
 btns.forEach(function(b){b.addEventListener('click',function(){location.hash=b.dataset.t;show(b.dataset.t);});});
 window.addEventListener('hashchange',function(){show(location.hash.slice(1));});
 show(location.hash.slice(1)||'start');
