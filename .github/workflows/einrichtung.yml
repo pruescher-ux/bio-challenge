@@ -1,0 +1,293 @@
+name: Einrichtung
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/einrichtung.yml']
+permissions:
+  contents: write
+jobs:
+  einrichten:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dateien anlegen
+        run: |
+          mkdir -p content media
+          curl -fsS -o media/logo.png https://biologie-challenge-vbg.netlify.app/logo.png
+          curl -fsS -o media/foto-ruescher.jpg https://biologie-challenge-vbg.netlify.app/foto-ruescher.jpg
+          cat > README.md <<'ENDE'
+          # Biologie-Challenge Vorarlberg
+
+          Statische Website, live unter https://biologie-challenge-vbg.netlify.app
+
+          - `content/`: Inhalte der vier bearbeitbaren Reiter (Challenge, Team, Hall of Fame, Sponsoren)
+          - `media/`: Logo und Fotos
+          - `.pages.yml`: Formulare für Pages CMS (https://app.pagescms.org)
+          - `index.html`, `style.css`, `app.js`: Startseite, Design und Funktionen
+          ENDE
+          cat > index.html <<'ENDE'
+          <!DOCTYPE html>
+          <html lang="de">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Biologie-Challenge Vorarlberg</title>
+          <meta name="description" content="Wettbewerb für naturwissenschaftlich begeisterte Schüler:innen in Vorarlberg: Module, Termine, Team und Hall of Fame.">
+          <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%AC%3C/text%3E%3C/svg%3E">
+          <link rel="stylesheet" href="style.css">
+          </head>
+          <body>
+          <div id="bcv">
+          <header class="bcv-hero">
+            <img class="bcv-logo" src="media/logo.png" alt="Logo Biologie-Challenge Vorarlberg">
+            <div class="bcv-htext">
+              <h1>Biologie-Challenge Vorarlberg</h1>
+            <p class="bcv-sub">Förderung interessierter &amp; begabter Schüler:innen</p>
+            </div>
+          </header>
+
+          <nav aria-label="Hauptmenü">
+            <button class="on" data-t="start">Start</button>
+            <button data-t="challenge">Biologie-Challenge</button>
+            <button data-t="team">Team Vorarlberg</button>
+            <button data-t="fame">Hall of Fame</button>
+            <button data-t="sponsor">Sponsoren</button>
+          </nav>
+
+          <section id="bcv-start" class="on">
+            <div class="bcv-box">
+              <h2>Willkommen bei der Biologie-Challenge Vorarlberg</h2>
+              <p>Die Biologie-Challenge ist ein Wettbewerb für naturwissenschaftlich begeisterte Schüler:innen – nach dem Vorbild der Olympiaden in Physik, Chemie &amp; Co. Gemeinsam mit anderen Bundesländern fördern wir Talent, Neugier und Freude am Forschen.</p>
+              <p>Statt reinem Auswendiglernen stehen <b>praktische Aufgaben</b> im Mittelpunkt: mikroskopieren, experimentieren, beobachten und auswerten.</p>
+            </div>
+            <div class="bcv-grid">
+              <div class="bcv-tile"><span class="bcv-ico">🔬</span><h3>Praxis im Fokus</h3><p>Module wie Pflanzenanatomie, Auge, Nervensystem, Herz oder Zelle werden sowohl theoretisch als auch praktisch erarbeitet.</p></div>
+              <div class="bcv-tile"><span class="bcv-ico">⏱️</span><h3>Kompakt</h3><p>Vier Module zu je vier Unterrichtsstunden. Die Module werden an verschiedenen Gymnasien in Vorarlberg unterrichtet.</p></div>
+              <div class="bcv-tile"><span class="bcv-ico">📘</span><h3>Vorbereitung</h3><p>Ein Skript für jedes Modul und der Wiederholungsnachmittag sorgen für die ideale Vorbereitung auf die Landesmeisterschaft.</p></div>
+              <div class="bcv-tile"><span class="bcv-ico">🤝</span><h3>Vernetzung / Community</h3><p>Wir pflegen ein aktives und freundliches Miteinander – schulübergreifend sowohl zwischen den Schüler*innen als auch zwischen den Lehrer*innen.</p></div>
+            </div>
+          </section>
+
+          <section id="bcv-challenge"></section>
+          <section id="bcv-team"></section>
+          <section id="bcv-fame"></section>
+          <section id="bcv-sponsor"></section>
+
+          <noscript><p>Bitte JavaScript aktivieren, um alle Inhalte zu sehen.</p></noscript>
+          </div>
+          <script src="app.js"></script>
+          </body>
+          </html>
+          ENDE
+          cat > style.css <<'ENDE'
+          body{margin:0;padding:16px;background:#fff}
+          #bcv{--green:#5b9a30;--green-d:#3f6e1f;--lime:#8dc63f;--red:#b5503c;--sun:#b5503c;--ink:#2a2a26;--soft:#f5f9ee;--card:#fff;
+            font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);line-height:1.6;max-width:1100px;margin:0 auto;box-sizing:border-box}
+          #bcv *{box-sizing:border-box}
+          #bcv .bcv-hero{background:linear-gradient(180deg,#fff 0%,#eef6e2 100%);border:1px solid #dcebc6;color:var(--ink);border-radius:24px;padding:28px 32px;display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap;text-align:center;position:relative;overflow:hidden}
+          #bcv .bcv-hero:before,#bcv .bcv-hero:after{content:"";position:absolute;border-radius:50%;background:rgba(141,198,63,.16)}
+          #bcv .bcv-hero:before{width:260px;height:260px;right:-70px;top:-90px}
+          #bcv .bcv-hero:after{width:180px;height:180px;left:-50px;bottom:-70px}
+          #bcv .bcv-logo{mix-blend-mode:multiply;display:block;margin:0;max-width:280px;width:100%;height:auto;position:relative;z-index:1;flex:0 0 auto}
+          #bcv .bcv-htext{position:relative;z-index:1;flex:1 1 280px;min-width:240px}
+          @media(max-width:640px){#bcv .bcv-hero{text-align:center;justify-content:center}}
+          #bcv h1{margin:0 0 6px;font-size:clamp(1.6rem,4.5vw,2.4rem);line-height:1.15;color:var(--red);position:relative;z-index:1}
+          #bcv .bcv-sub{margin:0;color:var(--green-d);font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:.9rem;position:relative;z-index:1}
+          #bcv nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0}
+          #bcv nav button{font:inherit;font-weight:600;cursor:pointer;border:2px solid var(--green);background:#fff;color:var(--green);padding:12px 22px;border-radius:999px;transition:.2s}
+          #bcv nav button:hover{background:var(--soft)}
+          #bcv nav button.on{background:var(--green);color:#fff;box-shadow:0 6px 16px rgba(91,154,48,.35)}
+          #bcv section{display:none;animation:bcvf .35s}
+          #bcv section.on{display:block}
+          @keyframes bcvf{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+          #bcv h2{color:var(--red);font-size:1.7rem;margin:0 0 12px}
+          #bcv h3{color:var(--green);margin:0 0 6px;font-size:1.15rem}
+          #bcv p{margin:0 0 14px}
+          #bcv .bcv-box{background:var(--soft);border-radius:20px;padding:26px 28px;margin-bottom:22px}
+          #bcv .bcv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+          #bcv .bcv-tile{background:var(--card);border:1px solid #dfe9d6;border-radius:18px;padding:22px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+          #bcv .bcv-ico{font-size:2rem;display:block;margin-bottom:6px}
+          #bcv .bcv-person{background:var(--card);border:1px solid #dfe9d6;border-radius:20px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.06);transition:.2s}
+          #bcv .bcv-person:hover{transform:translateY(-4px)}
+          #bcv .bcv-photo{position:relative;aspect-ratio:1/1;background:linear-gradient(135deg,var(--lime),var(--green));display:flex;align-items:center;justify-content:center;font-size:3rem;font-weight:700;color:#fff}
+          #bcv .bcv-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+          #bcv .bcv-person div.t{padding:16px 18px 20px}
+          #bcv .bcv-person small{display:block;color:var(--green);font-weight:600;margin-bottom:8px}
+          #bcv .bcv-tile p,#bcv .bcv-person p{white-space:pre-line}
+          #bcv .bcv-person p{font-size:.93rem;margin:0}
+          #bcv .bcv-year{display:grid;grid-template-columns:90px 1fr;gap:16px;align-items:start;background:#fff;border:1px solid #dfe9d6;border-left:6px solid var(--sun);border-radius:14px;padding:16px 20px;margin-bottom:14px}
+          #bcv .bcv-year b{font-size:1.6rem;color:var(--red)}
+          #bcv .bcv-year ol{margin:4px 0 0;padding-left:20px}
+          #bcv .bcv-medal{display:inline-block;margin-right:4px}
+          #bcv .bcv-sp{display:flex;align-items:center;justify-content:center;min-height:120px;text-align:center;font-weight:600}#bcv .bcv-sp img{max-width:100%;max-height:90px}
+          #bcv a{color:var(--green)}
+          @media(max-width:520px){#bcv .bcv-year{grid-template-columns:1fr}#bcv nav button{width:100%}}
+          #bcv nav button:focus-visible,#bcv a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+          #bcv section h3+.bcv-grid{margin-bottom:14px}
+          @media(prefers-reduced-motion:reduce){#bcv section{animation:none}#bcv *{transition:none!important}}
+          ENDE
+          cat > app.js <<'ENDE'
+          (function(){
+          var root=document.getElementById('bcv');
+          function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
+          function add(p){for(var i=1;i<arguments.length;i++)if(arguments[i])p.appendChild(arguments[i]);return p;}
+          function path(u){return (u||'').replace(/^\//,'');}
+          function web(u){return /^https?:\/\//.test(u||'')?u:'';}
+          function box(title,text){return add(el('div','bcv-box'),el('h2','',title),el('p','',text));}
+          function load(name,id,render){
+            var s=root.querySelector('#bcv-'+id);
+            fetch('content/'+name+'.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();})
+            .then(function(d){render(s,d);}).catch(function(){s.textContent='Inhalt konnte nicht geladen werden.';});
+          }
+          function tiles(list){var g=el('div','bcv-grid');(list||[]).forEach(function(m){add(g,add(el('div','bcv-tile'),el('h3','',m.titel),el('p','',m.details)));});return g;}
+          load('challenge','challenge',function(s,d){
+            root.querySelector('button[data-t="challenge"]').textContent=d.titel;
+            var b=box(d.titel,d.einleitung);add(b,add(el('p'),el('b','',d.anmeldung)));
+            add(s,b,el('h3','','Module'),tiles(d.module),add(el('p'),el('small','',d.modulhinweis)),el('h3','','Wiederholungstag & Wettbewerbe'),tiles(d.termine));
+            if(web(d.link)){var a=el('a','',d.link.replace(/^https?:\/\//,''));a.href=d.link;a.target='_blank';a.rel='noopener';var p=el('p','','Mehr Infos: ');p.style.marginTop='14px';add(s,add(p,a));}
+          });
+          load('team','team',function(s,d){
+            var g=el('div','bcv-grid');
+            (d.personen||[]).forEach(function(m){
+              var ini=(m.name||'').split(/\s+/).map(function(w){return w.charAt(0);}).join('').slice(0,2);
+              var ph=el('div','bcv-photo',ini);
+              if(m.foto){var i=el('img');i.src=path(m.foto);i.alt='Foto '+m.name;i.loading='lazy';i.onerror=function(){i.remove();};add(ph,i);}
+              add(g,add(el('article','bcv-person'),ph,add(el('div','t'),el('h3','',m.name),el('small','',m.schule),el('p','',m.text))));
+            });
+            add(s,box('Team Vorarlberg',d.einleitung),g);
+          });
+          load('fame','fame',function(s,d){
+            add(s,box('Hall of Fame',d.einleitung));
+            (d.jahre||[]).forEach(function(y){
+              var ol=el('ol');['platz1','platz2','platz3'].forEach(function(k,n){if(y[k])add(ol,add(el('li'),el('span','bcv-medal',['🥇','🥈','🥉'][n]),document.createTextNode(y[k])));});
+              add(s,add(el('div','bcv-year'),el('b','',String(y.jahr||'')),add(el('div'),ol)));
+            });
+          });
+          load('sponsoren','sponsor',function(s,d){
+            var g=el('div','bcv-grid');
+            (d.sponsoren||[]).forEach(function(m){
+              var inner;
+              if(web(m.link)){inner=el('a');inner.href=m.link;inner.target='_blank';inner.rel='noopener';}else inner=el('span');
+              if(m.logo){var i=el('img');i.src=path(m.logo);i.alt=m.name;add(inner,i);}else inner.textContent=m.name;
+              add(g,add(el('div','bcv-tile bcv-sp'),inner));
+            });
+            add(s,box('Sponsoren',d.einleitung),g);
+          });
+          var btns=[].slice.call(root.querySelectorAll('nav button'));
+          function show(name){
+            var hit=btns.some(function(b){return b.dataset.t===name;});
+            if(!hit)name='start';
+            btns.forEach(function(b){
+              var on=b.dataset.t===name;
+              b.classList.toggle('on',on);
+              if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+              root.querySelector('#bcv-'+b.dataset.t).classList.toggle('on',on);
+            });
+          }
+          btns.forEach(function(b){b.addEventListener('click',function(){location.hash=b.dataset.t;show(b.dataset.t);});});
+          window.addEventListener('hashchange',function(){show(location.hash.slice(1));});
+          show(location.hash.slice(1)||'start');
+          })();
+          ENDE
+          cat > content/challenge.json <<'ENDE'
+          {
+            "titel": "Biologie-Challenge 2027",
+            "einleitung": "Teilnehmen können alle naturwissenschaftlich interessierten Schüler:innen der 6. und 7. Klassen Gymnasium. Für die Teilnahme an den Modulen und am Wettbewerb wirst du vom Unterricht freigestellt.",
+            "anmeldung": "Anmeldeschluss: 30. Jänner 2027, 24:00 Uhr · Unkostenbeitrag: 10 € (beim ersten Kurs mitbringen)",
+            "module": [
+              {
+                "titel": "🥗 Modul 1 – Makronährstoffe",
+                "details": "Kurs 1: Di, 23.02.2027, 14:00–17:30 Uhr\nKurs 2: Di, 02.03.2027, 14:00–17:30 Uhr\nOrt: BG Feldkirch, Rebberggasse 25–27, 6800 Feldkirch\nLehrperson: Romana Lampl"
+              },
+              {
+                "titel": "👁️ Modul 2 – Auge",
+                "details": "Kurs 1: Mi, 10.03.2027, 14:10–17:30 Uhr\nKurs 2: Mi, 17.03.2027, 14:00–17:30 Uhr\nOrt: BG Feldkirch, Rebberggasse 25–27, 6800 Feldkirch\nLehrperson: Aliah Barvinek"
+              },
+              {
+                "titel": "🧠 Modul 3 – Nervensystem",
+                "details": "Kurs 1: Mi, 31.03.2027, 14:00–17:30 Uhr\nKurs 2: Fr, 12.03.2027, 14:00–17:30 Uhr\nOrt: PG Mehrerau, Mehrerauerstraße 68, 6900 Bregenz\nLehrperson: Chiara Kölbl"
+              },
+              {
+                "titel": "🩸 Modul 4 – Blut",
+                "details": "Kurs 1: Fr, 16.04.2027, 14:00–17:30 Uhr\nKurs 2: Fr, 23.04.2027, 14:00–17:30 Uhr\nOrt: BG Gallusstraße, Gallusstraße 4, 6900 Bregenz\nLehrperson: Monika Sibila"
+              }
+            ],
+            "modulhinweis": "Der zweite Kurs wird nur abgehalten, wenn sich mehr als 18 Schüler:innen anmelden. Bei Verhinderung bitten wir um rechtzeitige und verlässliche Absage per E-Mail bei der jeweiligen Lehrperson.",
+            "termine": [
+              {
+                "titel": "🔁 Wiederholungstag",
+                "details": "Di, 11.05.2027, 14:30–17:00 Uhr\nOrt: BRG Schoren, Dornbirn\nAlle Lehrpersonen und Materialien stehen für Fragen und Wiederholung bereit."
+              },
+              {
+                "titel": "🏆 Landeswettbewerb",
+                "details": "Mi, 19.05.2027, Start: 14:00 Uhr\nOrt: BORG Egg, Pfister 925, 6869 Egg\nDie drei Bestplatzierten fahren zum Bundeswettbewerb."
+              },
+              {
+                "titel": "🇦🇹 Bundeswettbewerb",
+                "details": "Mi, 25.05.2027 im Burgenland\nAnreise: 24.05.2027"
+              }
+            ],
+            "link": "https://arge-biologie.tsn.at/biologie-challenge"
+          }
+          ENDE
+          cat > content/fame.json <<'ENDE'
+          {
+            "einleitung": "Die erfolgreichsten Teilnehmer:innen der Biologie-Challenge Vorarlberg – von Jahr zu Jahr.",
+            "jahre": [
+              {
+                "jahr": "2027",
+                "platz1": "Name, Schule",
+                "platz2": "Name, Schule",
+                "platz3": "Name, Schule"
+              },
+              {
+                "jahr": "2026",
+                "platz1": "Name, Schule",
+                "platz2": "Name, Schule",
+                "platz3": "Name, Schule"
+              }
+            ]
+          }
+          ENDE
+          cat > content/sponsoren.json <<'ENDE'
+          {
+            "einleitung": "Wir danken unseren Sponsor:innen und Partner:innen für ihre Unterstützung.",
+            "sponsoren": [
+              {
+                "name": "Sponsor 1",
+                "logo": "",
+                "link": ""
+              },
+              {
+                "name": "Sponsor 2",
+                "logo": "",
+                "link": ""
+              },
+              {
+                "name": "Sponsor 3",
+                "logo": "",
+                "link": ""
+              },
+              {
+                "name": "Sponsor 4",
+                "logo": "",
+                "link": ""
+              }
+            ]
+          }
+          ENDE
+          python3 - <<'ENDE'
+          import json
+          leer = {"name": "Vorname Nachname", "schule": "Schule, Ort", "text": "Kurzbiografie in 2–3 Sätzen: Fächer, Schwerpunkte, Funktion im Team.", "foto": ""}
+          tr = {"name": "Thomas Rüscher", "schule": "BORG Egg", "text": "Unterrichtet Biologie und Umweltbildung, Geschichte und Politische Bildung sowie Naturwissenschaftliches Labor.\nFunktion im Team: Organisation Landesmeisterschaft", "foto": "/media/foto-ruescher.jpg"}
+          d = {"einleitung": "Diese Lehrpersonen betreuen die Biologie-Challenge in Vorarlberg.", "personen": [tr] + [leer] * 7}
+          open("content/team.json", "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=2) + "\n")
+          ENDE
+          for f in content/*.json; do python3 -m json.tool "$f" > /dev/null; done
+      - name: Speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md index.html style.css app.js content media
+          git commit -m "Website neu aufgebaut"
+          git push
