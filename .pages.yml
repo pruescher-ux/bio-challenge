@@ -1,0 +1,72 @@
+media:
+  input: media
+  output: /media
+content:
+  - name: challenge
+    label: "Biologie-Challenge (Jahr)"
+    type: file
+    path: content/challenge.json
+    fields:
+      - { name: titel, label: "Titel / Reiter-Name", type: string }
+      - { name: einleitung, label: "Einleitung", type: text }
+      - { name: anmeldung, label: "Anmeldeschluss und Beitrag", type: string }
+      - name: module
+        label: "Module"
+        type: object
+        list: true
+        fields:
+          - { name: titel, label: "Titel", type: string }
+          - { name: details, label: "Details", type: text }
+      - { name: modulhinweis, label: "Hinweis zu den Modulen", type: text }
+      - name: termine
+        label: "Wiederholungstag und Wettbewerbe"
+        type: object
+        list: true
+        fields:
+          - { name: titel, label: "Titel", type: string }
+          - { name: details, label: "Details", type: text }
+      - { name: link, label: "Link für mehr Infos", type: string }
+  - name: team
+    label: "Team Vorarlberg"
+    type: file
+    path: content/team.json
+    fields:
+      - { name: einleitung, label: "Einleitung", type: text }
+      - name: personen
+        label: "Personen"
+        type: object
+        list: true
+        fields:
+          - { name: name, label: "Name", type: string }
+          - { name: schule, label: "Schule, Ort", type: string }
+          - { name: text, label: "Kurzbeschreibung", type: text }
+          - { name: foto, label: "Foto", type: image }
+  - name: fame
+    label: "Hall of Fame"
+    type: file
+    path: content/fame.json
+    fields:
+      - { name: einleitung, label: "Einleitung", type: text }
+      - name: jahre
+        label: "Jahre (neuestes oben)"
+        type: object
+        list: true
+        fields:
+          - { name: jahr, label: "Jahr", type: string }
+          - { name: platz1, label: "1. Platz", type: string }
+          - { name: platz2, label: "2. Platz", type: string }
+          - { name: platz3, label: "3. Platz", type: string }
+  - name: sponsoren
+    label: "Sponsoren"
+    type: file
+    path: content/sponsoren.json
+    fields:
+      - { name: einleitung, label: "Einleitung", type: text }
+      - name: sponsoren
+        label: "Sponsoren"
+        type: object
+        list: true
+        fields:
+          - { name: name, label: "Name", type: string }
+          - { name: logo, label: "Logo", type: image }
+          - { name: link, label: "Link", type: string }
