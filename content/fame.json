@@ -1,0 +1,17 @@
+{
+  "einleitung": "Die erfolgreichsten Teilnehmer:innen der Biologie-Challenge Vorarlberg – von Jahr zu Jahr.",
+  "jahre": [
+    {
+      "jahr": "2027",
+      "platz1": "Name, Schule",
+      "platz2": "Name, Schule",
+      "platz3": "Name, Schule"
+    },
+    {
+      "jahr": "2026",
+      "platz1": "Name, Schule",
+      "platz2": "Name, Schule",
+      "platz3": "Name, Schule"
+    }
+  ]
+}

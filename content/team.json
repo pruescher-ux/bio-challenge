@@ -1,0 +1,53 @@
+{
+  "einleitung": "Diese Lehrpersonen betreuen die Biologie-Challenge in Vorarlberg.",
+  "personen": [
+    {
+      "name": "Thomas Rüscher",
+      "schule": "BORG Egg",
+      "text": "Unterrichtet Biologie und Umweltbildung, Geschichte und Politische Bildung sowie Naturwissenschaftliches Labor.\nFunktion im Team: Organisation Landesmeisterschaft",
+      "foto": "/media/foto-ruescher.jpg"
+    },
+    {
+      "name": "Vorname Nachname",
+      "schule": "Schule, Ort",
+      "text": "Kurzbiografie in 2–3 Sätzen: Fächer, Schwerpunkte, Funktion im Team.",
+      "foto": ""
+    },
+    {
+      "name": "Vorname Nachname",
+      "schule": "Schule, Ort",
+      "text": "Kurzbiografie in 2–3 Sätzen: Fächer, Schwerpunkte, Funktion im Team.",
+      "foto": ""
+    },
+    {
+      "name": "Vorname Nachname",
+      "schule": "Schule, Ort",
+      "text": "Kurzbiografie in 2–3 Sätzen: Fächer, Schwerpunkte, Funktion im Team.",
+      "foto": ""
+    },
+    {
+      "name": "Vorname Nachname",
+      "schule": "Schule, Ort",
+      "text": "Kurzbiografie in 2–3 Sätzen: Fächer, Schwerpunkte, Funktion im Team.",
+      "foto": ""
+    },
+    {
+      "name": "Vorname Nachname",
+      "schule": "Schule, Ort",
+      "text": "Kurzbiografie in 2–3 Sätzen: Fächer, Schwerpunkte, Funktion im Team.",
+      "foto": ""
+    },
+    {
+      "name": "Vorname Nachname",
+      "schule": "Schule, Ort",
+      "text": "Kurzbiografie in 2–3 Sätzen: Fächer, Schwerpunkte, Funktion im Team.",
+      "foto": ""
+    },
+    {
+      "name": "Vorname Nachname",
+      "schule": "Schule, Ort",
+      "text": "Kurzbiografie in 2–3 Sätzen: Fächer, Schwerpunkte, Funktion im Team.",
+      "foto": ""
+    }
+  ]
+}

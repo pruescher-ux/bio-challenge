@@ -1,0 +1,39 @@
+{
+  "titel": "Biologie-Challenge 2027",
+  "einleitung": "Teilnehmen können alle naturwissenschaftlich interessierten Schüler:innen der 6. und 7. Klassen Gymnasium. Für die Teilnahme an den Modulen und am Wettbewerb wirst du vom Unterricht freigestellt.",
+  "anmeldung": "Anmeldeschluss: 30. Jänner 2027, 24:00 Uhr · Unkostenbeitrag: 10 € (beim ersten Kurs mitbringen)",
+  "module": [
+    {
+      "titel": "🥗 Modul 1 – Makronährstoffe",
+      "details": "Kurs 1: Di, 23.02.2027, 14:00–17:30 Uhr\nKurs 2: Di, 02.03.2027, 14:00–17:30 Uhr\nOrt: BG Feldkirch, Rebberggasse 25–27, 6800 Feldkirch\nLehrperson: Romana Lampl"
+    },
+    {
+      "titel": "👁️ Modul 2 – Auge",
+      "details": "Kurs 1: Mi, 10.03.2027, 14:10–17:30 Uhr\nKurs 2: Mi, 17.03.2027, 14:00–17:30 Uhr\nOrt: BG Feldkirch, Rebberggasse 25–27, 6800 Feldkirch\nLehrperson: Aliah Barvinek"
+    },
+    {
+      "titel": "🧠 Modul 3 – Nervensystem",
+      "details": "Kurs 1: Mi, 31.03.2027, 14:00–17:30 Uhr\nKurs 2: Fr, 12.03.2027, 14:00–17:30 Uhr\nOrt: PG Mehrerau, Mehrerauerstraße 68, 6900 Bregenz\nLehrperson: Chiara Kölbl"
+    },
+    {
+      "titel": "🩸 Modul 4 – Blut",
+      "details": "Kurs 1: Fr, 16.04.2027, 14:00–17:30 Uhr\nKurs 2: Fr, 23.04.2027, 14:00–17:30 Uhr\nOrt: BG Gallusstraße, Gallusstraße 4, 6900 Bregenz\nLehrperson: Monika Sibila"
+    }
+  ],
+  "modulhinweis": "Der zweite Kurs wird nur abgehalten, wenn sich mehr als 18 Schüler:innen anmelden. Bei Verhinderung bitten wir um rechtzeitige und verlässliche Absage per E-Mail bei der jeweiligen Lehrperson.",
+  "termine": [
+    {
+      "titel": "🔁 Wiederholungstag",
+      "details": "Di, 11.05.2027, 14:30–17:00 Uhr\nOrt: BRG Schoren, Dornbirn\nAlle Lehrpersonen und Materialien stehen für Fragen und Wiederholung bereit."
+    },
+    {
+      "titel": "🏆 Landeswettbewerb",
+      "details": "Mi, 19.05.2027, Start: 14:00 Uhr\nOrt: BORG Egg, Pfister 925, 6869 Egg\nDie drei Bestplatzierten fahren zum Bundeswettbewerb."
+    },
+    {
+      "titel": "🇦🇹 Bundeswettbewerb",
+      "details": "Mi, 25.05.2027 im Burgenland\nAnreise: 24.05.2027"
+    }
+  ],
+  "link": "https://arge-biologie.tsn.at/biologie-challenge"
+}

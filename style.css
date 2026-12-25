@@ -1,0 +1,45 @@
+body{margin:0;padding:16px;background:#fff}
+#bcv{--green:#5b9a30;--green-d:#3f6e1f;--lime:#8dc63f;--red:#b5503c;--sun:#b5503c;--ink:#2a2a26;--soft:#f5f9ee;--card:#fff;
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);line-height:1.6;max-width:1100px;margin:0 auto;box-sizing:border-box}
+#bcv *{box-sizing:border-box}
+#bcv .bcv-hero{background:linear-gradient(180deg,#fff 0%,#eef6e2 100%);border:1px solid #dcebc6;color:var(--ink);border-radius:24px;padding:28px 32px;display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap;text-align:center;position:relative;overflow:hidden}
+#bcv .bcv-hero:before,#bcv .bcv-hero:after{content:"";position:absolute;border-radius:50%;background:rgba(141,198,63,.16)}
+#bcv .bcv-hero:before{width:260px;height:260px;right:-70px;top:-90px}
+#bcv .bcv-hero:after{width:180px;height:180px;left:-50px;bottom:-70px}
+#bcv .bcv-logo{mix-blend-mode:multiply;display:block;margin:0;max-width:280px;width:100%;height:auto;position:relative;z-index:1;flex:0 0 auto}
+#bcv .bcv-htext{position:relative;z-index:1;flex:1 1 280px;min-width:240px}
+@media(max-width:640px){#bcv .bcv-hero{text-align:center;justify-content:center}}
+#bcv h1{margin:0 0 6px;font-size:clamp(1.6rem,4.5vw,2.4rem);line-height:1.15;color:var(--red);position:relative;z-index:1}
+#bcv .bcv-sub{margin:0;color:var(--green-d);font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:.9rem;position:relative;z-index:1}
+#bcv nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0}
+#bcv nav button{font:inherit;font-weight:600;cursor:pointer;border:2px solid var(--green);background:#fff;color:var(--green);padding:12px 22px;border-radius:999px;transition:.2s}
+#bcv nav button:hover{background:var(--soft)}
+#bcv nav button.on{background:var(--green);color:#fff;box-shadow:0 6px 16px rgba(91,154,48,.35)}
+#bcv section{display:none;animation:bcvf .35s}
+#bcv section.on{display:block}
+@keyframes bcvf{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#bcv h2{color:var(--red);font-size:1.7rem;margin:0 0 12px}
+#bcv h3{color:var(--green);margin:0 0 6px;font-size:1.15rem}
+#bcv p{margin:0 0 14px}
+#bcv .bcv-box{background:var(--soft);border-radius:20px;padding:26px 28px;margin-bottom:22px}
+#bcv .bcv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+#bcv .bcv-tile{background:var(--card);border:1px solid #dfe9d6;border-radius:18px;padding:22px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+#bcv .bcv-ico{font-size:2rem;display:block;margin-bottom:6px}
+#bcv .bcv-person{background:var(--card);border:1px solid #dfe9d6;border-radius:20px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.06);transition:.2s}
+#bcv .bcv-person:hover{transform:translateY(-4px)}
+#bcv .bcv-photo{position:relative;aspect-ratio:1/1;background:linear-gradient(135deg,var(--lime),var(--green));display:flex;align-items:center;justify-content:center;font-size:3rem;font-weight:700;color:#fff}
+#bcv .bcv-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#bcv .bcv-person div.t{padding:16px 18px 20px}
+#bcv .bcv-person small{display:block;color:var(--green);font-weight:600;margin-bottom:8px}
+#bcv .bcv-tile p,#bcv .bcv-person p{white-space:pre-line}
+#bcv .bcv-person p{font-size:.93rem;margin:0}
+#bcv .bcv-year{display:grid;grid-template-columns:90px 1fr;gap:16px;align-items:start;background:#fff;border:1px solid #dfe9d6;border-left:6px solid var(--sun);border-radius:14px;padding:16px 20px;margin-bottom:14px}
+#bcv .bcv-year b{font-size:1.6rem;color:var(--red)}
+#bcv .bcv-year ol{margin:4px 0 0;padding-left:20px}
+#bcv .bcv-medal{display:inline-block;margin-right:4px}
+#bcv .bcv-sp{display:flex;align-items:center;justify-content:center;min-height:120px;text-align:center;font-weight:600}#bcv .bcv-sp img{max-width:100%;max-height:90px}
+#bcv a{color:var(--green)}
+@media(max-width:520px){#bcv .bcv-year{grid-template-columns:1fr}#bcv nav button{width:100%}}
+#bcv nav button:focus-visible,#bcv a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#bcv section h3+.bcv-grid{margin-bottom:14px}
+@media(prefers-reduced-motion:reduce){#bcv section{animation:none}#bcv *{transition:none!important}}

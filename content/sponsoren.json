@@ -1,0 +1,25 @@
+{
+  "einleitung": "Wir danken unseren Sponsor:innen und Partner:innen für ihre Unterstützung.",
+  "sponsoren": [
+    {
+      "name": "Sponsor 1",
+      "logo": "",
+      "link": ""
+    },
+    {
+      "name": "Sponsor 2",
+      "logo": "",
+      "link": ""
+    },
+    {
+      "name": "Sponsor 3",
+      "logo": "",
+      "link": ""
+    },
+    {
+      "name": "Sponsor 4",
+      "logo": "",
+      "link": ""
+    }
+  ]
+}
