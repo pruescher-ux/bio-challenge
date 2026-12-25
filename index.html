@@ -11,7 +11,33 @@
 <body>
 <div id="bcv">
 <header class="kopf"><div class="breit">
-  <img class="logo" src="media/logo.png" alt="Biologie-Challenge Vorarlberg" width="396" height="185">
+  <svg class="logo" viewBox="0 0 396 185" width="396" height="185" role="img" aria-label="Biologie-Challenge Vorarlberg">
+<style>
+.lg-z{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100 200;stroke-dashoffset:100;opacity:0;animation:lg-roll 2.4s linear .3s forwards}
+.lg-k,.lg-n,.lg-h{transform-box:view-box;opacity:0}
+.lg-k{transform-origin:333px 62px;animation:lg-auf .5s cubic-bezier(.3,1.6,.5,1) 1.99s forwards}
+.lg-n{transform-origin:283px 50px;animation:lg-wachs .9s ease-out 2.22s forwards}
+.lg-h{transform-origin:222px 62px;animation:lg-auf .5s cubic-bezier(.3,1.6,.5,1) 2.7s forwards}
+.lg-a{opacity:0;animation:lg-da .3s linear 3.6s forwards}
+@keyframes lg-roll{0%{stroke-dashoffset:100;opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes lg-auf{0%{transform:scale(.15);opacity:0}20%{opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes lg-wachs{0%{transform:scale(.08);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes lg-da{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.lg-z,.lg-k,.lg-n,.lg-h{animation:none}.lg-a{animation:none;opacity:1}}
+</style>
+<clipPath id="lg-c"><polygon points="249,24 270,8 306,9 310,30 298,44 310,56 310,82 292,91 262,88 249,66 262,55 268,44 250,42"/></clipPath>
+<mask id="lg-m" maskUnits="userSpaceOnUse" x="0" y="0" width="396" height="185">
+<path fill="#fff" d="M0 58H188V93H0ZM137 95H356V126H137Z"/>
+<path class="lg-z" pathLength="100" stroke-width="20" d="M117 95L122 101L123 125L122 144L130 148L150 158L155 164L161 159L185 140L195 137L205 141L228 158L250 170L275 175L305 170L340 156L368 137L382 118L381 98L370 82L352 69L335 60L312 52L288 47L265 50L240 58"/>
+<path class="lg-z" pathLength="100" stroke-width="9" d="M130 108L131 128L133 140L142 146L155 151L167 146L187 129"/>
+<path class="lg-z" pathLength="100" stroke-width="14" d="M211 132L235 146L255 152L272 153L300 147L332 129"/>
+<polygon class="lg-k" fill="#fff" points="319,70 329,59 338,54 334,38 346,30 355,31 364,40 362,49 349,58 346,70 346,82 336,87 322,82"/>
+<g clip-path="url(#lg-c)"><circle class="lg-n" cx="283" cy="50" r="50" fill="#fff"/></g>
+<polygon class="lg-h" fill="#fff" points="197,62 205,38 214,23 233,26 241,45 245,52 241,90 226,90 204,83 190,100 185,96 203,76"/>
+<rect class="lg-a" width="396" height="185" fill="#fff"/>
+</mask>
+<image href="media/logo.png" width="396" height="185" mask="url(#lg-m)"/>
+</svg>
   <button type="button" class="menue" aria-expanded="false" aria-controls="bcv-nav" aria-label="Menü"><i aria-hidden="true"></i></button>
   <nav id="bcv-nav" aria-label="Hauptmenü">
     <button class="on" data-t="start">Start</button>
